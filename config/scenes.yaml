@@ -1,0 +1,74 @@
+# ============================================================
+# 《遗弃之地》自动化工作流 - 场景配置
+# ============================================================
+# 每个场景对应一个 SceneController 实例
+# 场景主控器读取此文件获取截屏、保存、清理等参数
+# ============================================================
+
+# 主线战斗场景
+battle_main:
+  # 截屏频率（秒）
+  screenshot_interval: 0.3
+  # 是否保存截图用于后续训练
+  save_for_training: true
+  # 是否保留调试截图
+  save_for_debug: true
+  # 场景结束后自动清理截图
+  auto_clean_enabled: false
+  # 调试截图保留数量（超过则清理最旧的）
+  debug_screenshot_limit: 200
+  # 拟人化参数
+  humanization:
+    click_duration_range: [0.05, 0.15]
+    move_speed_range: [0.3, 0.8]
+    reaction_delay: [0.2, 0.6]
+    click_offset_range: [-3, 3]
+  # 场景识别模板（用于判断当前是否处于该场景）
+  scene_templates:
+    - "templates/battle_main_entry.png"
+    - "templates/battle_main_idle.png"
+
+# 日常任务场景
+daily_quests:
+  screenshot_interval: 0.5
+  save_for_training: false
+  save_for_debug: true
+  auto_clean_enabled: true
+  debug_screenshot_limit: 100
+  humanization:
+    click_duration_range: [0.08, 0.20]
+    move_speed_range: [0.2, 0.6]
+    reaction_delay: [0.3, 0.8]
+    click_offset_range: [-5, 5]
+  scene_templates:
+    - "templates/daily_quests_entry.png"
+
+# 资源副本场景
+battle_resource:
+  screenshot_interval: 0.3
+  save_for_training: true
+  save_for_debug: false
+  auto_clean_enabled: true
+  debug_screenshot_limit: 50
+  humanization:
+    click_duration_range: [0.05, 0.15]
+    move_speed_range: [0.3, 0.8]
+    reaction_delay: [0.2, 0.5]
+    click_offset_range: [-3, 3]
+  scene_templates:
+    - "templates/battle_resource_entry.png"
+
+# 挂机刷怪场景
+idle_farm:
+  screenshot_interval: 1.0
+  save_for_training: false
+  save_for_debug: false
+  auto_clean_enabled: true
+  debug_screenshot_limit: 30
+  humanization:
+    click_duration_range: [0.10, 0.25]
+    move_speed_range: [0.1, 0.4]
+    reaction_delay: [0.5, 1.5]
+    click_offset_range: [-8, 8]
+  scene_templates:
+    - "templates/idle_farm_entry.png"

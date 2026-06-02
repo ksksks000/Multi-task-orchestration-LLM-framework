@@ -1,0 +1,73 @@
+# ============================================================
+# 《遗弃之地》自动化工作流 - 全局编排配置
+# ============================================================
+# 顶层编排器读取此文件，决定任务执行顺序与循环策略
+# ============================================================
+
+# 全局设置
+global:
+  # 微信小游戏窗口标题关键字（用于查找窗口句柄）
+  window_title: "遗弃之地"
+  # 期望的游戏窗口分辨率（宽x高）
+  expected_resolution: [1280, 720]
+  # 全局截屏间隔（秒），可被场景级配置覆盖
+  default_screenshot_interval: 0.5
+  # 背压队列阈值：超过此数量自动丢弃旧帧
+  backpressure_threshold: 10
+  # 全局异常恢复最大重试次数
+  max_recovery_retries: 3
+  # 全局异常恢复等待时间（秒）
+  recovery_wait_seconds: 5
+
+# 任务编排序列
+# - type: 场景类型，对应 scenes.yaml 中的场景名
+#   loop: 循环次数，-1 表示无限循环
+#   enabled: 是否启用
+workflow:
+  - name: "主线战斗"
+    type: "battle_main"
+    loop: -1
+    enabled: true
+
+  - name: "日常任务"
+    type: "daily_quests"
+    loop: 1
+    enabled: true
+
+  - name: "资源副本"
+    type: "battle_resource"
+    loop: 3
+    enabled: false
+
+  - name: "挂机刷怪"
+    type: "idle_farm"
+    loop: -1
+    enabled: false
+
+# 异常兜底策略
+fallback:
+  # 检测到网络断开时的操作
+  network_disconnect:
+    action: "restart_game"
+    max_retries: 3
+  # 检测到闪退时的操作
+  game_crash:
+    action: "restart_game"
+    max_retries: 5
+  # 检测到未知界面时的操作
+  unknown_scene:
+    action: "return_to_main"
+    max_retries: 2
+
+# 模型配置
+model:
+  # 模型框架: torch / paddle
+  framework: "torch"
+  # 权重文件路径（相对于项目根目录）
+  weights_path: "models/weights/latest.pt"
+  # 是否启用热更新监听
+  hot_reload: true
+  # 模型预热次数
+  warmup_iterations: 3
+  # 推理设备: cpu / cuda / auto
+  device: "auto"

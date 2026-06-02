@@ -1,0 +1,9 @@
+2026-06-02 12:21:51 [INFO] model_manager - 使用 CPU 推理
+2026-06-02 12:21:51 [WARNING] model_manager - 权重文件不存在: D:\遗弃之地工作流\models/weights/latest.pt，使用空模型占位
+2026-06-02 12:21:51 [WARNING] model_manager - 模型未加载，跳过预热
+2026-06-02 12:21:51 [INFO] model_manager - 模型热更新监听已启动: D:\遗弃之地工作流\models/weights
+2026-06-02 12:23:15 [INFO] model_manager - 使用 CPU 推理
+2026-06-02 12:23:15 [WARNING] model_manager - 权重文件不存在: d:\遗弃之地工作流\models/weights/latest.pt，使用空模型占位
+2026-06-02 12:23:15 [WARNING] model_manager - 模型未加载，跳过预热
+2026-06-02 12:23:15 [INFO] model_manager - 模型热更新监听已启动: d:\遗弃之地工作流\models/weights
+2026-06-02 12:23:35 [INFO] model_manager - 模型热更新监听已停止
